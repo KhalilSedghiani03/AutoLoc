@@ -30,6 +30,24 @@ public class ContratController {
                 .toList();
     }
 
+    @GetMapping("/client/{nom}/{prenom}")
+    public List<ContratResponseDTO> findByClientNomAndPrenom(
+            @PathVariable String nom,
+            @PathVariable String prenom
+    ) {
+        return contratService.findByClientNomAndPrenom(nom, prenom)
+                .stream()
+                .map(contratMapper::toResponseDTO)
+                .toList();
+    }
+
+    @GetMapping("/echeance")
+    public List<ContratResponseDTO> findContratsEcheanceDansNHeures(
+            @RequestParam int heures
+    ) {
+        return contratService.findContratsEcheanceDansNHeures(heures);
+    }
+
     @GetMapping("/{id}")
     public ContratResponseDTO findById(@PathVariable Long id) {
         Contrat contrat = contratService.findById(id);

@@ -3,9 +3,12 @@ package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.PageRequest;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IClientRepository;
+import tn.esprit.autoloc.web.dto.TopClientParReservationsDTO;
 
 import java.util.List;
 
@@ -68,5 +71,12 @@ public class ClientServiceImpl implements IClientService {
             throw new IllegalArgumentException(
                     "L'e-mail du client est obligatoire");
         }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientParReservationsDTO> findTopClientsParReservations() {
+        return clientRepository.findTopClientsParReservations(PageRequest.of(0, 5))
+                .getContent();
     }
 }

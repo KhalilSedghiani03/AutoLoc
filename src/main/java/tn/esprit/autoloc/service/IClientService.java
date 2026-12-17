@@ -2,6 +2,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.TopClientParReservationsDTO;
 import java.util.List;
 
 public interface IClientService {
@@ -10,4 +11,5 @@ public interface IClientService {
     List<Client> findAll();
     Client update(Long id, Client client);
     void deleteById(Long id);
+    List<TopClientParReservationsDTO> findTopClientsParReservations();
 }

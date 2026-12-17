@@ -4,12 +4,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc.web.dto.VehiculeResponseDTO;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -22,6 +24,15 @@ public class VehiculeController {
     @GetMapping
     public List<VehiculeResponseDTO> findAll() {
         return vehiculeService.findAll().stream().map(vehiculeMapper::toResponseDTO).toList();
+    }
+
+    @GetMapping("/disponibles")
+    public List<VehiculeResponseDTO> findVehiculesDisponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam LocalDate dateDebut,
+            @RequestParam LocalDate dateFin) {
+        return vehiculeService.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 
     @GetMapping("/{id}")

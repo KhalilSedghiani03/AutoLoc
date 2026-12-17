@@ -1,6 +1,7 @@
 
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -97,6 +98,33 @@ public class ReservationServiceImpl implements IReservationService {
         }
     }
 
+
+    // RESERVATIONS D'UN CLIENT POUR UN VEHICULE SUR UNE PERIODE
+    @Override
+    public List<Reservation> findByClientAndVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient,
+            Long idVehicule,
+            LocalDate dateDebut,
+            LocalDate dateFin
+    ) {
+        if (dateDebut == null || dateFin == null) {
+            throw new IllegalArgumentException(
+                    "Les dates de début et de fin sont obligatoires"
+            );
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException(
+                    "La date de fin ne peut pas être antérieure à la date de début"
+            );
+        }
+
+        return reservationRepository.findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                idClient,
+                idVehicule,
+                dateDebut,
+                dateFin
+        );
+    }
 
     @Override
     @Transactional

@@ -4,6 +4,8 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Maintenance;
@@ -15,7 +17,9 @@ import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IMaintenanceRepository;
 
 import tn.esprit.autoloc.web.dto.VehiculeResponseDTO;
+import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -25,6 +29,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
     private final IEquipementRepository equipementRepository;
     private final IMaintenanceRepository maintenanceRepository;
+    private final VehiculeMapper vehiculeMapper;
 
     @Override
     public Vehicule save(Vehicule vehicule) {
@@ -132,6 +137,28 @@ public class VehiculeServiceImpl implements IVehiculeService {
         maintenanceRepository.save(maintenance);
 
         return toDTO(vehicule);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeResponseDTO> findVehiculesDisponibles(
+            String ville,
+            CategorieVehicule categorie,
+            LocalDate dateDebut,
+            LocalDate dateFin) {
+
+        if (dateDebut == null || dateFin == null) {
+            throw new IllegalArgumentException("Les dates de début et de fin sont obligatoires");
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
+
+        List<Vehicule> vehicules = vehiculeRepository.findVehiculesDisponibles(
+                ville, categorie, dateDebut, dateFin, StatutReservation.ANNULEE
+        );
+
+        return vehicules.stream().map(vehiculeMapper::toResponseDTO).toList();
     }
 
     // Conversion Entity vers DTO

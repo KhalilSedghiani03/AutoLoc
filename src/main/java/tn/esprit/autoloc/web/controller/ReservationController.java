@@ -10,6 +10,7 @@ import tn.esprit.autoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -22,6 +23,18 @@ public class ReservationController {
     @GetMapping
     public List<ReservationResponseDTO> findAll() {
         return reservationService.findAll().stream().map(reservationMapper::toResponseDTO).toList();
+    }
+
+    @GetMapping("/client/{idClient}/vehicule/{idVehicule}")
+    public List<ReservationResponseDTO> findByClientAndVehiculeAndDateFinBetween(
+            @PathVariable Long idClient,
+            @PathVariable Long idVehicule,
+            @RequestParam LocalDate dateDebut,
+            @RequestParam LocalDate dateFin
+    ) {
+        return reservationService.findByClientAndVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                idClient, idVehicule, dateDebut, dateFin
+        ).stream().map(reservationMapper::toResponseDTO).toList();
     }
 
     @GetMapping("/{id}")

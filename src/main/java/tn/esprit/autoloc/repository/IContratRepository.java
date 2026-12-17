@@ -18,4 +18,19 @@ public interface IContratRepository extends JpaRepository<Contrat, Long> {
             @Param("debut") LocalDate debut,
             @Param("fin") LocalDate fin
     );
+
+    List<Contrat> findByReservationClientNomAndReservationClientPrenom(
+            String nom,
+            String prenom
+    );
+
+    @Query("""
+        SELECT c FROM Contrat c
+        WHERE c.reservation.dateFin >= :dateDebut
+          AND c.reservation.dateFin <= :dateFin
+        """)
+    List<Contrat> findContratsEcheanceDansNHeures(
+            @Param("dateDebut") LocalDate dateDebut,
+            @Param("dateFin") LocalDate dateFin
+    );
 }

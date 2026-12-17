@@ -2,6 +2,7 @@
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -44,6 +45,11 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public List<Contrat> findAll() {
         return contratRepository.findAll();
+    }
+
+    @Override
+    public List<Contrat> findByClientNomAndPrenom(String nom, String prenom) {
+        return contratRepository.findByReservationClientNomAndReservationClientPrenom(nom, prenom);
     }
 
     @Override
@@ -113,5 +119,28 @@ public class ContratServiceImpl implements IContratService {
                 contratEnregistre.getMontantTotal(),
                 contratEnregistre.isValide()
         );
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratResponseDTO> findContratsEcheanceDansNHeures(int heures) {
+        if (heures <= 0) {
+            throw new IllegalArgumentException(
+                    "Le nombre d'heures doit être strictement positif"
+            );
+        }
+
+        LocalDate dateDebut = LocalDate.now();
+        LocalDate dateFin = LocalDateTime.now().plusHours(heures).toLocalDate();
+
+        return contratRepository.findContratsEcheanceDansNHeures(dateDebut, dateFin)
+                .stream()
+                .map(c -> new ContratResponseDTO(
+                        c.getIdContrat(),
+                        c.getDateSignature(),
+                        c.getMontantTotal(),
+                        c.isValide()
+                ))
+                .toList();
     }
 }

@@ -5,6 +5,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -27,5 +28,12 @@ public interface IReservationService {
 
     ReservationResponseDTO creerReservationEtContratAssocie(
             ReservationWithContratRequestDTO requestDTO
+    );
+
+    List<Reservation> findByClientAndVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient,
+            Long idVehicule,
+            LocalDate dateDebut,
+            LocalDate dateFin
     );
 }

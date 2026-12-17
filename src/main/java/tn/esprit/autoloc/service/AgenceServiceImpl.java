@@ -6,7 +6,9 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesParAgenceDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -58,6 +60,19 @@ public class AgenceServiceImpl implements IAgenceService {
     public void deleteById(Long id) {
         findById(id);
         agenceRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Agence> findByContratsMontantTotalGreaterThan(BigDecimal montant) {
+        if (montant == null) {
+            throw new IllegalArgumentException("Le montant est obligatoire");
+        }
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant);
+    }
+
+    @Override
+    public List<ChiffreAffairesParAgenceDTO> findChiffreAffairesParAgence() {
+        return agenceRepository.findChiffreAffairesParAgence();
     }
 
     private void verifierNom(Agence agence) {

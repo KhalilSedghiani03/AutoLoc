@@ -8,6 +8,7 @@ import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.IClientService;
 import tn.esprit.autoloc.web.dto.ClientRequestDTO;
 import tn.esprit.autoloc.web.dto.ClientResponseDTO;
+import tn.esprit.autoloc.web.dto.TopClientParReservationsDTO;
 import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import java.util.List;
@@ -22,6 +23,11 @@ public class ClientController {
     @GetMapping
     public List<ClientResponseDTO> findAll() {
         return clientService.findAll().stream().map(clientMapper::toResponseDTO).toList();
+    }
+
+    @GetMapping("/top-reservations")
+    public List<TopClientParReservationsDTO> findTopClientsParReservations() {
+        return clientService.findTopClientsParReservations();
     }
 
     @GetMapping("/{id}")

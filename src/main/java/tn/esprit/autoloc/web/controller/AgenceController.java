@@ -8,8 +8,10 @@ import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.web.dto.AgenceRequestDTO;
 import tn.esprit.autoloc.web.dto.AgenceResponseDTO;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesParAgenceDTO;
 import tn.esprit.autoloc.web.mapper.AgenceMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -22,6 +24,19 @@ public class AgenceController {
     @GetMapping
     public List<AgenceResponseDTO> findAll() {
         return agenceService.findAll().stream().map(agenceMapper::toResponseDTO).toList();
+    }
+
+    @GetMapping("/contrats/montant-superieur")
+    public List<AgenceResponseDTO> findByContratsMontantTotalGreaterThan(
+            @RequestParam BigDecimal montant
+    ) {
+        return agenceService.findByContratsMontantTotalGreaterThan(montant)
+                .stream().map(agenceMapper::toResponseDTO).toList();
+    }
+
+    @GetMapping("/chiffre-affaires")
+    public List<ChiffreAffairesParAgenceDTO> findChiffreAffairesParAgence() {
+        return agenceService.findChiffreAffairesParAgence();
     }
 
     @GetMapping("/{id}")

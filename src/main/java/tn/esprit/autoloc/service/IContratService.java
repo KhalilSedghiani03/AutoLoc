@@ -14,6 +14,8 @@ public interface IContratService {
 
     List<Contrat> findAll();
 
+    List<Contrat> findByClientNomAndPrenom(String nom, String prenom);
+
     Contrat update(Long id, Contrat contrat);
 
     void deleteById(Long id);
@@ -24,4 +26,6 @@ public interface IContratService {
             LocalDate dateDebut,
             LocalDate dateFin
     );
+
+    List<ContratResponseDTO> findContratsEcheanceDansNHeures(int heures);
 }
