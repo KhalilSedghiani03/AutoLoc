@@ -9,6 +9,8 @@ import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.web.mapper.ReservationMapper;
+import tn.esprit.autoloc.web.dto.ReservationWithContratRequestDTO;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -47,6 +49,13 @@ public class ReservationController {
     public ReservationResponseDTO create(@Valid @RequestBody ReservationRequestDTO dto) {
         Reservation r = reservationMapper.toEntity(dto);
         return reservationMapper.toResponseDTO(reservationService.create(r));
+    }
+
+    @PostMapping("/avec-contrat")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReservationResponseDTO createAvecContrat(
+            @RequestBody ReservationWithContratRequestDTO dto) {
+        return reservationService.creerReservationEtContratAssocie(dto);
     }
 
     @PutMapping("/{id}")

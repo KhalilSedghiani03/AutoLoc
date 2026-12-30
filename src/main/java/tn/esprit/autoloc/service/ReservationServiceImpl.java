@@ -72,17 +72,22 @@ public class ReservationServiceImpl implements IReservationService {
         existante.setDateFin(reservation.getDateFin());
         existante.setStatut(reservation.getStatut());
         existante.setVehicule(reservation.getVehicule());
-        existante.setContrat(reservation.getContrat());
         existante.setClient(reservation.getClient());
 
         return reservationRepository.save(existante);
     }
 
-    // DELETE
+   //delete
     @Override
+    @Transactional
     public void deleteById(Long id) {
-        findById(id);
-        reservationRepository.deleteById(id);
+        Reservation reservation = findById(id);
+
+        if (reservation.getContrat() != null) {
+            reservation.getContrat().setReservation(null);
+        }
+
+        reservationRepository.delete(reservation);
     }
 
     // VERIFICATION DES DATES
