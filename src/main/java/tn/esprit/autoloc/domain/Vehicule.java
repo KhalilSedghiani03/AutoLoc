@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -37,8 +38,14 @@ public class Vehicule {
     @OneToMany(mappedBy = "vehicule")
     private List<Maintenance> maintenances;
 
-    @OneToMany(mappedBy = "vehicule")
-    private List<Equipement> equipements;
+    // Vehicule est le cote proprietaire : il porte la table de jointure
+    @ManyToMany
+    @JoinTable(
+            name = "vehicule_equipement",
+            joinColumns = @JoinColumn(name = "vehicule_id"),
+            inverseJoinColumns = @JoinColumn(name = "equipement_id")
+    )
+    private List<Equipement> equipements = new ArrayList<>();
 
     @OneToMany(mappedBy = "vehicule")
     private List<Reservation> reservations;

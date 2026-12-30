@@ -1,8 +1,8 @@
-
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IEquipementRepository;
@@ -44,15 +44,20 @@ public class EquipementServiceImpl implements IEquipementService {
         verifier(equipement);
 
         existant.setLibelle(equipement.getLibelle());
-        existant.setVehicule(equipement.getVehicule());
 
         return equipementRepository.save(existant);
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
-        findById(id);
-        equipementRepository.deleteById(id);
+        Equipement equipement = findById(id);
+
+        // Vehicule est proprietaire de l'association : on retire l'equipement de chaque vehicule
+        equipement.getVehicules()
+                .forEach(vehicule -> vehicule.getEquipements().remove(equipement));
+
+        equipementRepository.delete(equipement);
     }
 
     private void verifier(Equipement equipement) {

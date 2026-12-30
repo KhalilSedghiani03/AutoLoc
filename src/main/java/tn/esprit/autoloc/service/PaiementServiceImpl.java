@@ -1,4 +1,3 @@
-
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
@@ -25,27 +24,5 @@ public class PaiementServiceImpl implements IPaiementService {
     @Override
     public List<Paiement> findAll() {
         return paiementRepository.findAll();
-    }
-
-    @Override
-    public Paiement create(Paiement paiement) {
-        return paiementRepository.save(paiement);
-    }
-
-    @Override
-    public Paiement update(Long id, Paiement paiement) {
-        Paiement paiementExistant = findById(id);
-
-        paiementExistant.setMontant(paiement.getMontant());
-        paiementExistant.setDatePaiement(paiement.getDatePaiement());
-        paiementExistant.setModePaiement(paiement.getModePaiement());
-
-        return paiementRepository.save(paiementExistant);
-    }
-
-    @Override
-    public void deleteById(Long id) {
-        Paiement paiement = findById(id);
-        paiementRepository.delete(paiement);
     }
 }

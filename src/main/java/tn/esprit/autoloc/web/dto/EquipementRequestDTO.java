@@ -7,8 +7,6 @@ import jakarta.validation.constraints.Size;
 public record EquipementRequestDTO(
         @NotBlank(message = "Le libellé est obligatoire")
         @Size(max = 100)
-        String libelle,
-
-        Long idVehicule
+        String libelle
 ) {
 }

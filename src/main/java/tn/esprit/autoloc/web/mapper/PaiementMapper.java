@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.web.mapper;
 
 import org.springframework.stereotype.Component;
-import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.web.dto.PaiementRequestDTO;
 import tn.esprit.autoloc.web.dto.PaiementResponseDTO;
@@ -13,11 +12,6 @@ public class PaiementMapper {
         p.setMontant(dto.montant());
         p.setDatePaiement(dto.datePaiement());
         p.setModePaiement(dto.modePaiement());
-        if (dto.idContrat() != null) {
-            Contrat c = new Contrat();
-            c.setIdContrat(dto.idContrat());
-            p.setContrat(c);
-        }
         return p;
     }
     public PaiementResponseDTO toResponseDTO(Paiement p) {

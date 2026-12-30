@@ -1,4 +1,3 @@
-
 package tn.esprit.autoloc.domain;
 
 import jakarta.persistence.*;
@@ -9,6 +8,8 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -29,4 +30,8 @@ public class Contrat {
 
     @OneToOne(mappedBy = "contrat")
     private Reservation reservation;
+
+    // Composition : les paiements vivent et disparaissent avec le contrat
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Paiement> paiements = new ArrayList<>();
 }

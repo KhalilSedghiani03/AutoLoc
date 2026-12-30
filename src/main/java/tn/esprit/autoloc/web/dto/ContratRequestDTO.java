@@ -1,11 +1,13 @@
 package tn.esprit.autoloc.web.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public record ContratRequestDTO(
 
@@ -18,6 +20,10 @@ public record ContratRequestDTO(
                 message = "Le montant doit être supérieur à zéro")
         BigDecimal montantTotal,
 
-        boolean valide
+        boolean valide,
+
+        // Facultatif : paiements crees en cascade avec le contrat
+        @Valid
+        List<PaiementRequestDTO> paiements
 ) {
 }

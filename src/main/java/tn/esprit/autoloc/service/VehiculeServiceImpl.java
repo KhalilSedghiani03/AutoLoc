@@ -1,4 +1,3 @@
-
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
@@ -111,8 +110,11 @@ public class VehiculeServiceImpl implements IVehiculeService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Equipement", idEquipement));
 
-        equipement.setVehicule(vehicule);
-        equipementRepository.save(equipement);
+        // Vehicule est le cote proprietaire de l'association @ManyToMany
+        if (!vehicule.getEquipements().contains(equipement)) {
+            vehicule.getEquipements().add(equipement);
+        }
+        vehiculeRepository.save(vehicule);
 
         return toDTO(vehicule);
     }

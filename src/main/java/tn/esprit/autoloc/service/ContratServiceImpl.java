@@ -1,4 +1,3 @@
-
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
@@ -64,9 +63,17 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
-        findById(id);
-        contratRepository.deleteById(id);
+        Contrat contrat = findById(id);
+
+        // Reservation porte la cle etrangere : couper le lien avant la suppression
+        if (contrat.getReservation() != null) {
+            contrat.getReservation().setContrat(null);
+        }
+
+        // Les paiements sont supprimes en cascade
+        contratRepository.delete(contrat);
     }
 
     @Override

@@ -13,8 +13,6 @@ public record PaiementRequestDTO(
 
         LocalDate datePaiement,
 
-        tn.esprit.autoloc.domain.ModePaiement modePaiement,
-
-        Long idContrat
+        tn.esprit.autoloc.domain.ModePaiement modePaiement
 ) {
 }

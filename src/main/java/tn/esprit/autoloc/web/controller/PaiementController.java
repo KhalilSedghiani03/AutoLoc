@@ -6,15 +6,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.service.IPaiementService;
-import tn.esprit.autoloc.web.dto.PaiementRequestDTO;
 import tn.esprit.autoloc.web.dto.PaiementResponseDTO;
 import tn.esprit.autoloc.web.mapper.PaiementMapper;
 
@@ -46,24 +42,5 @@ public class PaiementController {
             @Parameter(description = "Identifiant du paiement")
             @PathVariable Long id) {
         return paiementMapper.toResponseDTO(paiementService.findById(id));
-    }
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public PaiementResponseDTO create(@Valid @RequestBody PaiementRequestDTO dto) {
-        Paiement p = paiementMapper.toEntity(dto);
-        return paiementMapper.toResponseDTO(paiementService.create(p));
-    }
-
-    @PutMapping("/{id}")
-    public PaiementResponseDTO update(@PathVariable Long id, @Valid @RequestBody PaiementRequestDTO dto) {
-        Paiement p = paiementMapper.toEntity(dto);
-        return paiementMapper.toResponseDTO(paiementService.update(id, p));
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@PathVariable Long id) {
-        paiementService.deleteById(id);
     }
 }

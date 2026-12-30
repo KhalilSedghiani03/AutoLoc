@@ -30,6 +30,6 @@ public class Client {
 
     private LocalDate dateInscription;
 
-    @OneToMany(mappedBy = "client")
+    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
     private List<Reservation> reservations;
 }

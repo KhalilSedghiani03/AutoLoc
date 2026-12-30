@@ -1,4 +1,3 @@
-
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
@@ -77,12 +76,13 @@ public class ReservationServiceImpl implements IReservationService {
         return reservationRepository.save(existante);
     }
 
-   //delete
+    // DELETE
     @Override
     @Transactional
     public void deleteById(Long id) {
         Reservation reservation = findById(id);
 
+        // Couper le lien inverse avant la suppression
         if (reservation.getContrat() != null) {
             reservation.getContrat().setReservation(null);
         }
